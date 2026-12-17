@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Hugo Clerville — BTS SIO SISR</title>
+<meta name="claude:search" content="Portfolio professionnel de Hugo Clerville, étudiant BTS SIO option SISR. Présente ses compétences réseaux et systèmes (VLAN, virtualisation, Active Directory, sécurité), ses stages en entreprise, son parcours depuis un bac STI2D SIN, une veille technologique et un contact. Design épuré et minimaliste inspiré d'Apple, avec défilement fluide Lenis.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2213%22>⚙️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f5f5f7; --surface:#ffffff; --border:#d2d2d7;
+  --text:#1d1d1f; --text-dim:#6e6e73; --accent:#0071e3; --accent-ink:#ffffff;
+  --sans:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;
+  --radius:20px; color-scheme: light dark;
+  padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --bg-soft:#1d1d1f; --surface:#1d1d1f; --border:#38383d;
+    --text:#f5f5f7; --text-dim:#98989d; --accent:#2997ff; --accent-ink:#ffffff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --bg-soft:#1d1d1f; --surface:#1d1d1f; --border:#38383d;
+  --text:#f5f5f7; --text-dim:#98989d; --accent:#2997ff; --accent-ink:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top: calc(60px + env(safe-area-inset-top,0px));}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.47;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:color-mix(in srgb, var(--bg) 82%, transparent);}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+h1,h2,h3{font-weight:700;letter-spacing:-0.015em;margin:0 0 .35em}
+p{color:var(--text-dim);max-width:60ch}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:color-mix(in srgb, var(--bg) 70%, transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;max-width:1024px;}
+.brand{font-weight:600;font-size:.95rem}
+nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0}
+nav a{font-size:.82rem;color:var(--text-dim);transition:color .15s;font-weight:400}
+nav a:hover,nav a.active{color:var(--text)}
+#navToggle{display:none}
+
+section{padding:120px 0;}
+.eyebrow{font-size:.78rem;color:var(--accent);font-weight:600;margin-bottom:10px}
+
+#accueil{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:52px}
+#accueil .eyebrow{text-align:center}
+#accueil h1{font-size:clamp(2.6rem,7vw,4.6rem);max-width:14ch}
+#accueil .role{font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--text-dim);margin:14px 0 36px;max-width:40ch}
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;padding:12px 24px;border-radius:999px;font-size:.98rem;font-weight:500;border:1px solid var(--border);transition:transform .15s,opacity .15s}
+.btn:hover{opacity:.82}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ghost{color:var(--accent);border-color:transparent}
+
+.sec-head{max-width:620px;margin:0 auto 48px;text-align:center}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.skill{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-soft);overflow:hidden;transition:box-shadow .2s}
+.skill button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;padding:22px 24px;font-weight:600;font-size:1.02rem}
+.skill button .ic{font-size:1.5rem;margin-right:12px}
+.skill button .chev{color:var(--text-dim);transition:transform .2s;font-size:.85rem;flex:none}
+.skill[data-open="true"] button .chev{transform:rotate(90deg)}
+.skill .panel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.skill[data-open="true"] .panel{max-height:560px}
+.panel-in{padding:0 24px 24px;color:var(--text-dim);font-size:.92rem}
+.panel-in ol{padding-left:1.1em;margin:.5em 0}
+.panel-in li{margin:.35em 0}
+pre{background:#0d1117;color:#e6edf3;border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;margin:.7em 0;line-height:1.55}
+
+.tabs{display:inline-flex;padding:4px;background:var(--bg-soft);border-radius:999px;margin:0 auto 30px;display:flex;width:max-content}
+.tabs button{all:unset;cursor:pointer;padding:9px 22px;font-size:.9rem;color:var(--text-dim);border-radius:999px;font-weight:500;transition:background .15s,color .15s}
+.tabs button.active{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.stage-panel{display:none;max-width:560px;margin:0 auto}
+.stage-panel.active{display:block}
+.stage-panel dl{display:grid;grid-template-columns:120px 1fr;gap:14px 18px;font-size:.95rem;text-align:left}
+.stage-panel dt{color:var(--text-dim)}
+.stage-panel dd{margin:0}
+
+.timeline{max-width:520px;margin:0 auto;border-left:2px solid var(--border);padding-left:26px;display:flex;flex-direction:column;gap:30px;text-align:left}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-31px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl-item .when{font-size:.78rem;color:var(--accent);font-weight:600;margin-bottom:2px}
+
+.veille-card{max-width:560px;margin:0 auto;background:var(--bg-soft);border-radius:var(--radius);padding:30px;text-align:center}
+.veille-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.veille-grid span{border:1px solid var(--border);border-radius:999px;padding:6px 15px;font-size:.84rem;color:var(--text-dim)}
+
+#contact{text-align:center}
+#contact .mail{font-size:1.15rem;font-weight:600;display:block;margin:10px 0 24px;color:var(--accent)}
+footer{padding:36px 0;text-align:center;color:var(--text-dim);font-size:.82rem;border-top:1px solid var(--border)}
+
+@media(max-width:720px){
+  nav{position:fixed;top:52px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);display:none;}
+  nav.open{display:block}
+  nav ul{flex-direction:column;padding:10px 24px 18px;gap:6px}
+  #navToggle{display:block;all:unset;cursor:pointer;font-size:1.25rem}
+  section{padding:80px 0}
+  .stage-panel dl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto !important; transition:none !important} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#accueil" class="brand">Hugo Clerville</a>
+    <button id="navToggle" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#stages">Stages</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#veille">Veille</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="accueil">
+  <div class="wrap">
+    <div class="eyebrow">BTS SIO — option SISR</div>
+    <h1>Hugo Clerville</h1>
+    <div class="role">Administration des systèmes, des réseaux et de la sécurité des infrastructures.</div>
+    <div class="btnrow">
+      <a class="btn primary" href="#competences">Voir les compétences</a>
+      <a class="btn ghost" href="#contact">Me contacter</a>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Référentiel SISR</div>
+      <h2>Compétences techniques</h2>
+      <p class="center">Ouvrez une fiche pour voir un exemple concret de mise en œuvre, comme en TP.</p>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<section id="stages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Expérience en entreprise</div>
+      <h2>Stages</h2>
+    </div>
+    <div class="center">
+      <div class="tabs" id="stageTabs">
+        <button class="active" data-tab="1" type="button">1ère année</button>
+        <button data-tab="2" type="button">2ème année</button>
+      </div>
+    </div>
+    <div class="stage-panel active" id="stage1">
+      <dl>
+        <dt>Entreprise</dt><dd>[Nom de l'entreprise]</dd>
+        <dt>Durée</dt><dd>[Dates du stage]</dd>
+        <dt>Missions</dt><dd>[Ex. : support utilisateurs, maintenance du parc informatique, assistance réseau]</dd>
+        <dt>Compétences</dt><dd>[Ex. : diagnostic d'incidents, gestion de comptes Active Directory]</dd>
+      </dl>
+    </div>
+    <div class="stage-panel" id="stage2">
+      <dl>
+        <dt>Entreprise</dt><dd>[Nom de l'entreprise]</dd>
+        <dt>Durée</dt><dd>[Dates du stage]</dd>
+        <dt>Missions</dt><dd>[Ex. : déploiement d'une infrastructure virtualisée, segmentation VLAN, supervision]</dd>
+        <dt>Compétences</dt><dd>[Ex. : administration de serveurs, sécurisation du réseau]</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Formation</div>
+      <h2>Parcours scolaire</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="when">Lycée</div><strong>Bac STI2D</strong> — option SIN (Systèmes d'Information et Numérique)</div>
+      <div class="tl-item"><div class="when">1ère année</div><strong>BTS SIO</strong> — tronc commun, découverte des deux options</div>
+      <div class="tl-item"><div class="when">2ème année</div><strong>BTS SIO option SISR</strong> — spécialisation réseaux &amp; infrastructures</div>
+    </div>
+  </div>
+</section>
+
+<section id="veille">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Mise à jour continue</div>
+      <h2>Veille technologique</h2>
+    </div>
+    <div class="veille-card">
+      <p class="center">Section à compléter au fil de l'année avec des articles, failles et outils suivis.</p>
+      <div class="veille-grid">
+        <span>Cybersécurité</span><span>Virtualisation</span><span>Cloud</span><span>Réseaux</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none">
+  <div class="wrap">
+    <div class="eyebrow">Échangeons</div>
+    <h2>Contact</h2>
+    <p class="center">Disponible pour toute question sur mon parcours ou mes projets.</p>
+    <a class="mail" href="mailto:hugo.clerville.pro@outlook.fr">hugo.clerville.pro@outlook.fr</a>
+    <div class="btnrow">
+      <a class="btn primary" href="mailto:hugo.clerville.pro@outlook.fr">Envoyer un e-mail</a>
+    </div>
+  </div>
+</section>
+
+<footer>Hugo Clerville — BTS SIO SISR</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+try{
+  var lenis = new Lenis({duration:1.1});
+  function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+  requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el) lenis.scrollTo(el,{offset:-52});
+      document.getElementById('nav').classList.remove('open');
+    });
+  });
+}catch(e){console.warn('Lenis indisponible, scroll natif utilisé',e);}
+
+document.getElementById('navToggle').addEventListener('click',function(){
+  document.getElementById('nav').classList.toggle('open');
+});
+
+var skills = [
+  {ic:'🧭', t:'Réseaux & VLAN', body:
+    '<p>Segmenter un réseau physique en plusieurs réseaux logiques isolés pour la sécurité et l\'organisation (ex. VLAN « Admin », « Utilisateurs », « Invités »).</p>'+
+    '<ol><li>Créer les VLANs sur le switch</li><li>Affecter les ports d\'accès à chaque VLAN</li><li>Configurer un port trunk pour transporter plusieurs VLANs</li><li>Router entre VLANs si besoin (router-on-a-stick)</li></ol>'+
+    '<pre>enable\nconfigure terminal\nvlan 10\n name ADMIN\nvlan 20\n name UTILISATEURS\ninterface fa0/1\n switchport mode access\n switchport access vlan 10\ninterface fa0/24\n switchport mode trunk\n switchport trunk allowed vlan 10,20</pre>'},
+  {ic:'🖥️', t:'Systèmes Windows & Linux', body:
+    '<p>Installer, configurer et administrer des serveurs Windows Server et des distributions Linux (Debian/Ubuntu).</p>'+
+    '<ol><li>Déployer un rôle AD DS sur Windows Server</li><li>Configurer un service (DNS, DHCP, partage de fichiers)</li><li>Administrer un serveur Linux en SSH</li><li>Gérer les droits et les utilisateurs</li></ol>'+
+    '<pre># Linux - créer un utilisateur et l\'ajouter à un groupe\nsudo adduser j.dupont\nsudo usermod -aG sudo j.dupont\nsudo systemctl status ssh</pre>'},
+  {ic:'🧱', t:'Virtualisation', body:
+    '<p>Mutualiser des ressources matérielles pour héberger plusieurs machines virtuelles (Proxmox, VMware ESXi, Hyper-V).</p>'+
+    '<ol><li>Installer l\'hyperviseur sur le serveur physique</li><li>Créer un commutateur virtuel et des VLAN virtuels</li><li>Déployer les VM (serveur AD, serveur web...)</li><li>Mettre en place des snapshots et sauvegardes</li></ol>'+
+    '<pre># Proxmox - créer une VM en ligne de commande\nqm create 101 --name srv-ad --memory 2048 --net0 virtio,bridge=vmbr0\nqm set 101 --ide2 debian.iso,media=cdrom\nqm start 101</pre>'},
+  {ic:'🔐', t:'Sécurité & pare-feu', body:
+    '<p>Protéger l\'infrastructure avec des règles de filtrage, un VPN et une politique de moindre privilège.</p>'+
+    '<ol><li>Définir une politique de filtrage par défaut (deny all)</li><li>Autoriser les flux nécessaires uniquement</li><li>Mettre en place un VPN site-à-site ou nomade</li><li>Journaliser et superviser les tentatives bloquées</li></ol>'+
+    '<pre># pfSense / iptables - exemple simple\niptables -P INPUT DROP\niptables -A INPUT -p tcp --dport 22 -s 192.168.10.0/24 -j ACCEPT\niptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT</pre>'},
+  {ic:'🗂️', t:'Active Directory & GPO', body:
+    '<p>Centraliser la gestion des comptes, des ordinateurs et des stratégies de sécurité du parc.</p>'+
+    '<ol><li>Organiser les OU par service ou par site</li><li>Créer les comptes utilisateurs et groupes</li><li>Déployer une GPO (ex. verrouillage d\'écran, restrictions)</li><li>Déléguer des droits d\'administration ciblés</li></ol>'+
+    '<pre># PowerShell - créer un utilisateur AD\nNew-ADUser -Name "J. Dupont" -GivenName "Jean" -Surname "Dupont" &#96;\n  -SamAccountName jdupont -Path "OU=Techniciens,DC=entreprise,DC=local" -Enabled $true</pre>'},
+  {ic:'📊', t:'Supervision & sauvegarde', body:
+    '<p>Surveiller la disponibilité des services et garantir la reprise d\'activité en cas d\'incident.</p>'+
+    '<ol><li>Déployer un outil de supervision (Centreon, Zabbix, PRTG)</li><li>Définir des seuils d\'alerte (CPU, RAM, disque)</li><li>Planifier des sauvegardes régulières et testées</li><li>Documenter la procédure de restauration</li></ol>'},
+  {ic:'⚙️', t:'Scripting & automatisation', body:
+    '<p>Automatiser les tâches répétitives d\'administration avec des scripts PowerShell ou Bash.</p>'+
+    '<ol><li>Identifier une tâche manuelle répétitive</li><li>Écrire un script idempotent (relançable sans effet de bord)</li><li>Planifier son exécution (tâche planifiée / cron)</li><li>Journaliser le résultat de l\'exécution</li></ol>'+
+    '<pre># Bash - sauvegarde automatique planifiée par cron\n0 2 * * * tar -czf /backups/$(date +%F).tar.gz /var/www/html</pre>'},
+  {ic:'🎧', t:'Support & assistance', body:
+    '<p>Diagnostiquer et résoudre les incidents remontés par les utilisateurs, dans une démarche de qualité de service.</p>'+
+    '<ol><li>Qualifier la demande (GLPI, ticket)</li><li>Reproduire et diagnostiquer le problème</li><li>Apporter une solution ou l\'escalader</li><li>Clôturer avec une base de connaissance mise à jour</li></ol>'}
+];
+var grid=document.getElementById('skillsGrid');
+skills.forEach(function(s){
+  var d=document.createElement('div');
+  d.className='skill'; d.dataset.open='false';
+  d.innerHTML='<button aria-expanded="false" type="button"><span><span class="ic">'+s.ic+'</span>'+s.t+'</span><span class="chev">▸</span></button>'+
+    '<div class="panel"><div class="panel-in">'+s.body+'</div></div>';
+  d.querySelector('button').addEventListener('click',function(){
+    var open = d.dataset.open==='true';
+    d.dataset.open = (!open).toString();
+    d.querySelector('button').setAttribute('aria-expanded', (!open).toString());
+  });
+  grid.appendChild(d);
+});
+
+document.querySelectorAll('#stageTabs button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('#stageTabs button').forEach(function(b){b.classList.remove('active');});
+    document.querySelectorAll('.stage-panel').forEach(function(p){p.classList.remove('active');});
+    btn.classList.add('active');
+    document.getElementById('stage'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+var sections=['accueil','competences','stages','parcours','veille','contact'];
+var navLinks=[].slice.call(document.querySelectorAll('nav a'));
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      navLinks.forEach(function(a){a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id);});
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+sections.forEach(function(id){var el=document.getElementById(id); if(el) obs.observe(el);});
+</script>
+</body>
+</html>
